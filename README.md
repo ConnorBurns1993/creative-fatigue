@@ -50,9 +50,27 @@ clicks but worse-qualified traffic is a regression, not a win.
 The current build is honest about its scope (seeded data, human-in-the-loop, no
 live redeploy). Turning it into something I'd trust with real spend:
 
-- **Live API integration** — replace the seeded JSON with real pulls from the
-  Taboola / Meta / TikTok reporting APIs, plus the affiliate network's postback
-  data so EPC is computed from actual payouts, not a proxy.
+- **A live EPC pipeline** (the foundation everything else sits on) — and the
+  interesting part is that *EPC isn't one number from one place*. It's two sides
+  that have to be joined:
+  - **Cost side** (impressions, clicks, spend) from the ad-platform reporting
+    APIs — Taboola Backstage, Meta Marketing API, TikTok Marketing API.
+  - **Revenue side** (conversions, payouts) from the affiliate network / tracker
+    (Voluum, RedTrack, Everflow), attributed back to each creative via the
+    sub-ID carried in the tracking URL and returned on a server-to-server
+    postback. The platform can't tell you this — which is exactly why its CTR and
+    ROAS mislead.
+
+  A scheduled sync joins the two on a creative key into the same
+  `daily_performance` rows the app already consumes, written to a database
+  instead of a JSON file. The genuinely hard parts are operational, not
+  algorithmic: **attribution lag** (revenue postbacks land hours-to-days after
+  the click, so recent EPC is provisional and revises as it settles),
+  **sub-ID plumbing** (if the creative→sub-ID mapping in the URLs is wrong,
+  revenue can't be joined to a creative and the whole premise collapses), and
+  **clawbacks** from reversed or held conversions. Because EPC is derived on
+  read, only the data-access layer (`lib/creatives-data.ts`) changes — detection,
+  generation, and the UI are untouched.
 - **Staged auto-redeploy with rollback** — the natural next step past
   "human approves a draft." I would *not* jump to full cutover. Start by shifting
   a small slice of traffic (say 10%) to an approved variant, watch its EPC against
