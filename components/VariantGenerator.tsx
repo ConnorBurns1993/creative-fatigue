@@ -67,7 +67,7 @@ export default function VariantGenerator({ creativeId }: { creativeId: string })
 
       {status === "done" && variants.length > 0 && (
         <div className="mt-4">
-          <VariantList variants={variants} />
+          <VariantList variants={variants} context="replacement" />
         </div>
       )}
     </div>

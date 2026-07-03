@@ -149,7 +149,7 @@ export default function CustomDraft() {
                   ))}
                 </p>
               )}
-              <VariantList variants={variants} />
+              <VariantList variants={variants} context="new" />
             </div>
           )}
         </div>
