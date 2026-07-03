@@ -98,6 +98,17 @@ Run the built-in sanity check to see every creative land in its intended bucket:
 npm run sanity
 ```
 
+## Try it yourself (interactive)
+
+The dashboard has a **"Draft variants for your own creative"** panel: describe an
+ad (platform, offer, angle, tone, optional headline) and Claude drafts three
+EPC-optimized options modeled on the account's current top performers. It
+exercises the generation half live from your own input — deliberately *without*
+faking a performance history, because fatigue detection needs real days of EPC
+to judge a creative (a brand-new ad correctly reads as "too new"). Detecting
+fatigue and drafting a fresh creative are two different jobs, and the UI is
+honest about which one it can do on day one.
+
 ## Tech stack
 
 - **Next.js** (App Router) + **TypeScript**, deployed on **Vercel**
@@ -146,9 +157,11 @@ lib/generation-prompt.ts     builds the EPC-focused generation prompt
 lib/claude-client.ts         server-only Anthropic SDK wrapper (forced tool use)
 lib/creatives-data.ts        loads data + attaches fatigue results
 app/api/creatives/route.ts   GET all creatives + computed fatigue status
-app/api/generate/route.ts    POST { creative_id } -> 3 drafted variants
+app/api/generate/route.ts    POST { creative_id } -> 3 replacement variants
+app/api/draft/route.ts       POST { platform, offer, angle, tone } -> 3 variants for a custom brief
 app/page.tsx                 dashboard (server component)
-components/                  CreativeCard, FatigueExplanation, VariantGenerator, Sparkline, Dashboard
+components/                  Dashboard, CreativeCard, FatigueExplanation, Sparkline,
+                            VariantGenerator, VariantList, CustomDraft
 scripts/generate-data.mjs    deterministic dataset generator
 scripts/sanity-check.ts      asserts every creative classifies as intended
 ```
