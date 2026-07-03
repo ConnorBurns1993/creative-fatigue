@@ -9,6 +9,7 @@
 import type { EnrichedCreative } from "@/lib/creatives-data";
 import { money, pct, PLATFORM_LABEL } from "@/lib/format";
 import Sparkline from "./Sparkline";
+import CreativePreview from "./CreativePreview";
 import FatigueExplanation from "./FatigueExplanation";
 import VariantGenerator from "./VariantGenerator";
 
@@ -82,25 +83,33 @@ export default function CreativeCard({ data, expanded = false, onToggle }: Props
           <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${style.badge}`}>{style.label}</span>
         </div>
 
-        <h3 className="mt-3 text-base font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
-          {creative.headline}
-        </h3>
-        <p className="mt-1 text-xs text-zinc-500">
-          {creative.offer} · <span className="capitalize">{creative.angle}</span> ·{" "}
-          <span className="capitalize">{creative.tone}</span>
-        </p>
+        <div className={`mt-3 flex flex-col gap-4 ${isFatigued ? "sm:flex-row sm:items-center" : ""}`}>
+          <CreativePreview
+            platform={creative.platform}
+            headline={creative.headline}
+            offer={creative.offer}
+            seed={creative.id}
+            className={isFatigued ? "w-full sm:w-56 sm:shrink-0" : "w-full"}
+          />
+          <div className="min-w-0 flex-1">
+            <p className="text-xs text-zinc-500">
+              {creative.offer} · <span className="capitalize">{creative.angle}</span> ·{" "}
+              <span className="capitalize">{creative.tone}</span>
+            </p>
 
-        <div className="mt-3" style={{ color: style.spark }}>
-          <Sparkline values={values} peakIndex={peakIndex} color={style.spark} />
+            <div className="mt-3" style={{ color: style.spark }}>
+              <Sparkline values={values} peakIndex={peakIndex} color={style.spark} />
+            </div>
+
+            <p className="mt-2 text-sm font-medium tabular-nums text-zinc-700 dark:text-zinc-300">{metricLine}</p>
+
+            {isFatigued && (
+              <p className="mt-2 text-xs font-medium text-red-600 dark:text-red-400">
+                {expanded ? "▾ Hide details" : "▸ Why it flagged & draft replacements"}
+              </p>
+            )}
+          </div>
         </div>
-
-        <p className="mt-2 text-sm font-medium tabular-nums text-zinc-700 dark:text-zinc-300">{metricLine}</p>
-
-        {isFatigued && (
-          <p className="mt-2 text-xs font-medium text-red-600 dark:text-red-400">
-            {expanded ? "▾ Hide details" : "▸ Why it flagged & draft replacements"}
-          </p>
-        )}
       </button>
 
       {isFatigued && expanded && (
