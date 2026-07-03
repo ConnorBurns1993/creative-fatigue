@@ -5,6 +5,24 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Site-wide red/green health-spectrum wash (same palette as the logo + hero),
+   kept subtle so cards and text stay readable. Fixed so it doesn't scroll. */
 body {
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  background-color: #fafafa;
+  background-image:
+    radial-gradient(1100px 640px at 50% -6%, rgba(244, 63, 94, 0.1), transparent 62%),
+    radial-gradient(1000px 720px at 88% 10%, rgba(16, 185, 129, 0.09), transparent 55%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #09090b;
+    background-image:
+      radial-gradient(1100px 640px at 50% -6%, rgba(244, 63, 94, 0.14), transparent 62%),
+      radial-gradient(1000px 720px at 88% 10%, rgba(16, 185, 129, 0.12), transparent 55%);
+  }
 }

@@ -26,7 +26,7 @@ const STATUS_STYLE: Record<string, { badge: string; label: string; spark: string
   too_new: {
     badge: "bg-zinc-200 text-zinc-600 dark:bg-zinc-700/40 dark:text-zinc-300",
     label: "Too new",
-    spark: "#38bdf8", // neon cyan (informational / not yet judged)
+    spark: "#94a3b8", // neutral slate — not yet judged
   },
 };
 

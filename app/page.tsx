@@ -9,7 +9,7 @@ export default function Home() {
   const count = (s: string) => creatives.filter((c) => c.result.status === s).length;
 
   return (
-    <div className="min-h-full bg-zinc-50 dark:bg-zinc-950">
+    <div className="min-h-full">
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         <header className="mb-8">
           <h1 className="sr-only">Creative Fatigue — ad creative fatigue detection by EPC</h1>
@@ -19,7 +19,7 @@ export default function Home() {
               className="flex items-center justify-center px-6 py-8"
               style={{
                 background:
-                  "radial-gradient(130% 120% at 50% 0%, rgba(217,70,239,0.20), rgba(34,211,238,0.12) 42%, rgba(0,0,0,0) 72%)",
+                  "radial-gradient(130% 120% at 50% 0%, rgba(244,63,94,0.18), rgba(16,185,129,0.14) 45%, rgba(0,0,0,0) 72%)",
               }}
             >
               <Image
@@ -27,7 +27,7 @@ export default function Home() {
                 alt="Creative Fatigue — track fatigue, get insights, take action"
                 priority
                 sizes="(max-width: 640px) 88vw, 460px"
-                className="h-auto w-full max-w-md drop-shadow-[0_0_22px_rgba(56,189,248,0.30)]"
+                className="h-auto w-full max-w-md drop-shadow-[0_0_22px_rgba(16,185,129,0.28)]"
               />
             </div>
           </div>
@@ -48,8 +48,10 @@ export default function Home() {
 
           <p className="mt-5 rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs leading-5 text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900">
             <span className="font-medium text-zinc-600 dark:text-zinc-300">Data note:</span> daily performance shown here
-            is representative <strong>synthetic</strong> data standing in for a live ad-platform API pull (Taboola / Meta
-            / TikTok). The detection logic and generation loop are real.
+            is representative <strong>synthetic</strong> data. In production each row would be a <strong>database join</strong> —
+            impression / click / spend data pulled from the ad platform (Taboola / Meta / TikTok) merged with conversion /
+            revenue data from the affiliate / revenue platform on a shared creative key, since EPC needs both sides. The
+            detection logic and generation loop are real.
           </p>
         </header>
 
