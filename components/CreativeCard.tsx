@@ -16,17 +16,17 @@ const STATUS_STYLE: Record<string, { badge: string; label: string; spark: string
   fatigued: {
     badge: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
     label: "Fatigued",
-    spark: "#dc2626",
+    spark: "#f43f5e", // neon red
   },
   healthy: {
     badge: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
     label: "Healthy",
-    spark: "#059669",
+    spark: "#10b981", // neon green
   },
   too_new: {
     badge: "bg-zinc-200 text-zinc-600 dark:bg-zinc-700/40 dark:text-zinc-300",
     label: "Too new",
-    spark: "#71717a",
+    spark: "#38bdf8", // neon cyan (informational / not yet judged)
   },
 };
 

@@ -42,6 +42,8 @@ export default function Sparkline({
       className="overflow-visible"
       role="img"
       aria-label="EPC trend"
+      // Neon glow to match the cyberpunk logo — layered drop-shadows in the line color.
+      style={{ filter: `drop-shadow(0 0 1.5px ${color}) drop-shadow(0 0 4px ${color})` }}
     >
       <polyline points={pts} fill="none" stroke={color} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
       {peakIndex !== null && peakIndex >= 0 && peakIndex < values.length && (

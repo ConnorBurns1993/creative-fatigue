@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { getEnrichedCreatives } from "@/lib/creatives-data";
 import Dashboard from "@/components/Dashboard";
 import CustomDraft from "@/components/CustomDraft";
+import logo from "@/public/logo.png";
 
 export default function Home() {
   const creatives = getEnrichedCreatives();
@@ -10,10 +12,27 @@ export default function Home() {
     <div className="min-h-full bg-zinc-50 dark:bg-zinc-950">
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         <header className="mb-8">
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
-            Creative Fatigue → Auto-Refresh
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+          <h1 className="sr-only">Creative Fatigue — ad creative fatigue detection by EPC</h1>
+
+          <div className="mb-6 overflow-hidden rounded-2xl border border-zinc-800 bg-black">
+            <div
+              className="flex items-center justify-center px-6 py-8"
+              style={{
+                background:
+                  "radial-gradient(130% 120% at 50% 0%, rgba(217,70,239,0.20), rgba(34,211,238,0.12) 42%, rgba(0,0,0,0) 72%)",
+              }}
+            >
+              <Image
+                src={logo}
+                alt="Creative Fatigue — track fatigue, get insights, take action"
+                priority
+                sizes="(max-width: 640px) 88vw, 460px"
+                className="h-auto w-full max-w-md drop-shadow-[0_0_22px_rgba(56,189,248,0.30)]"
+              />
+            </div>
+          </div>
+
+          <p className="max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
             Detects when ad creative is fatiguing based on <strong>EPC</strong> (earnings per click — revenue ÷ clicks),
             not vanity metrics like CTR. It explains <em>why</em> in plain English and drafts replacement variants
             modeled on the account&rsquo;s current top performers. A human approves before anything ships — this is
