@@ -1,5 +1,6 @@
 import { getEnrichedCreatives } from "@/lib/creatives-data";
 import Dashboard from "@/components/Dashboard";
+import CustomDraft from "@/components/CustomDraft";
 
 export default function Home() {
   const creatives = getEnrichedCreatives();
@@ -32,6 +33,8 @@ export default function Home() {
             / TikTok). The detection logic and generation loop are real.
           </p>
         </header>
+
+        <CustomDraft />
 
         <Dashboard creatives={creatives} />
 

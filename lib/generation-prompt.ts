@@ -18,6 +18,15 @@ export interface GenerationInput {
   topPerformers: Creative[];
 }
 
+/** A user-described creative to draft for (no performance history yet). */
+export interface CreativeBrief {
+  platform: string;
+  offer: string;
+  angle: string;
+  tone: string;
+  headline?: string;
+}
+
 export function buildSystemPrompt(): string {
   return [
     "You are a senior affiliate / direct-response media buyer and copywriter.",
@@ -88,4 +97,47 @@ export function buildUserPrompt(input: GenerationInput): string {
     "Keep each variant's angle/tone distinct from the others so the buyer has a",
     "real spread to test. Optimize for EPC. Call draft_variants with your 3 drafts.",
   ].join("\n");
+}
+
+/**
+ * Prompt for a NEW creative the buyer describes (no history to detect fatigue
+ * on). Same EPC-first framing and same top-performer modeling as the fatigued
+ * path — just seeded from a brief instead of a declining creative.
+ */
+export function buildDraftPrompt(brief: CreativeBrief, topPerformers: Creative[]): string {
+  const topBlock =
+    topPerformers.length > 0
+      ? topPerformers.map((c) => creativeSummary(c, currentEpc(c))).join("\n")
+      : "(no clearly healthy top performers available — draft from the brief alone, optimizing for EPC)";
+
+  const lines = [
+    "A buyer wants fresh creative for a new ad they're about to launch on this",
+    "offer. There's no performance history yet, so this isn't a fatigue call —",
+    "your job is to draft strong EPC-optimized starting creative from the brief.",
+    "",
+    "## The brief",
+    `- platform: ${brief.platform}`,
+    `- offer: ${brief.offer}`,
+    `- angle: ${brief.angle}`,
+    `- tone: ${brief.tone}`,
+  ];
+  if (brief.headline && brief.headline.trim()) {
+    lines.push(`- working headline: "${brief.headline.trim()}"`);
+  }
+  lines.push(
+    "",
+    "## Account's current top performers by EPC (your pattern reference)",
+    "Borrow the angle/tone patterns winning right now. Do NOT copy their wording.",
+    topBlock,
+    "",
+    "## Your task",
+    `Draft exactly 3 creatives for this offer on ${brief.platform}. For each provide:`,
+    "  - headline (platform-appropriate length)",
+    "  - body (1-2 sentence primary text)",
+    "  - rationale (one line on why it should win on EPC / qualified-click quality, not just CTR)",
+    "",
+    "Keep the 3 angles/tones distinct so the buyer has a real spread to test.",
+    "Optimize for EPC. Call draft_variants with your 3 drafts.",
+  );
+  return lines.join("\n");
 }

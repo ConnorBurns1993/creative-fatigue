@@ -12,7 +12,14 @@
  */
 
 import Anthropic from "@anthropic-ai/sdk";
-import { buildSystemPrompt, buildUserPrompt, type GenerationInput } from "./generation-prompt";
+import {
+  buildSystemPrompt,
+  buildUserPrompt,
+  buildDraftPrompt,
+  type GenerationInput,
+  type CreativeBrief,
+} from "./generation-prompt";
+import type { Creative } from "./fatigue-detection";
 
 // Default to the most capable model; overridable via env for cost/latency tuning.
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-4-8";
@@ -70,7 +77,8 @@ function isVariant(v: unknown): v is Variant {
   return typeof o.headline === "string" && typeof o.body === "string" && typeof o.rationale === "string";
 }
 
-export async function generateVariants(input: GenerationInput): Promise<Variant[]> {
+/** Shared call: force the draft_variants tool and return validated variants. */
+async function runDraft(userPrompt: string): Promise<Variant[]> {
   const client = getClient();
 
   const response = await client.messages.create({
@@ -79,7 +87,7 @@ export async function generateVariants(input: GenerationInput): Promise<Variant[
     system: buildSystemPrompt(),
     tools: [DRAFT_TOOL],
     tool_choice: { type: "tool", name: "draft_variants" },
-    messages: [{ role: "user", content: buildUserPrompt(input) }],
+    messages: [{ role: "user", content: userPrompt }],
   });
 
   const toolUse = response.content.find(
@@ -99,6 +107,16 @@ export async function generateVariants(input: GenerationInput): Promise<Variant[
     throw new Error("draft_variants returned no well-formed variants.");
   }
   return variants;
+}
+
+/** Draft replacements for a fatigued creative. */
+export function generateVariants(input: GenerationInput): Promise<Variant[]> {
+  return runDraft(buildUserPrompt(input));
+}
+
+/** Draft creative for a brief the user describes (no fatigue history). */
+export function generateDraftVariants(brief: CreativeBrief, topPerformers: Creative[]): Promise<Variant[]> {
+  return runDraft(buildDraftPrompt(brief, topPerformers));
 }
 
 export { MODEL };
