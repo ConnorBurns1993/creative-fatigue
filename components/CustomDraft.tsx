@@ -65,18 +65,20 @@ export default function CustomDraft() {
     <section className="mb-10 rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
+        className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-5 py-4 text-left transition-all duration-200 hover:bg-emerald-50/60 hover:shadow-[0_0_26px_-6px_rgba(16,185,129,0.6)] dark:hover:bg-emerald-500/[0.07]"
         aria-expanded={open}
       >
         <span>
-          <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <span className="text-sm font-semibold text-zinc-900 transition-colors group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-300">
             Try it — draft variants for your own creative
           </span>
           <span className="ml-2 hidden text-xs text-zinc-500 sm:inline">
             describe an ad and Claude drafts 3 EPC-optimized options, modeled on your top performers
           </span>
         </span>
-        <span className="shrink-0 text-sm text-zinc-500">{open ? "▾" : "▸"}</span>
+        <span className="shrink-0 text-sm text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-emerald-500">
+          {open ? "▾" : "▸"}
+        </span>
       </button>
 
       {open && (
@@ -112,7 +114,7 @@ export default function CustomDraft() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
               >
                 {status === "loading" && (
                   <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />

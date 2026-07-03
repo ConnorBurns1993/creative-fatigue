@@ -93,7 +93,7 @@ export default function VariantList({
               <p className="mt-3 text-xs italic leading-5 text-zinc-500">Why it should win on EPC: {v.rationale}</p>
               <button
                 onClick={() => toggle(i)}
-                className={`mt-4 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`mt-4 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                   isApproved
                     ? "bg-emerald-600 text-white hover:bg-emerald-700"
                     : "border border-zinc-300 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
@@ -114,7 +114,7 @@ export default function VariantList({
       {approvedCount > 0 && !submitted && (
         <button
           onClick={() => setSubmitted(true)}
-          className="mt-3 inline-flex items-center gap-2 rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+          className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-emerald-700 hover:shadow-[0_0_22px_-6px_rgba(16,185,129,0.7)]"
         >
           Submit {approvedCount} approved {approvedCount === 1 ? "draft" : "drafts"} for launch →
         </button>
@@ -148,7 +148,7 @@ export default function VariantList({
           </p>
           <button
             onClick={() => setSubmitted(false)}
-            className="mt-3 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+            className="mt-3 cursor-pointer text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
           >
             ← Back to edit approvals
           </button>
