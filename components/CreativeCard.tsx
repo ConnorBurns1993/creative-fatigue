@@ -55,10 +55,14 @@ export default function CreativeCard({ data, expanded = false, onToggle }: Props
 
   return (
     <div
-      className={`rounded-xl border bg-white p-5 transition-shadow dark:bg-zinc-950 ${
+      className={`rounded-xl border bg-white p-5 transition-all duration-200 dark:bg-zinc-950 ${
         expanded
           ? "border-red-300 shadow-md dark:border-red-500/40"
           : "border-zinc-200 dark:border-zinc-800"
+      } ${
+        isFatigued && !expanded
+          ? "hover:-translate-y-1 hover:border-red-300/70 hover:shadow-lg dark:hover:border-red-500/40"
+          : ""
       }`}
     >
       <button

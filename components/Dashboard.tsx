@@ -29,7 +29,7 @@ export default function Dashboard({ creatives }: { creatives: EnrichedCreative[]
         if (items.length === 0) return null;
         const isFatiguedGroup = status === "fatigued";
         return (
-          <section key={status}>
+          <section key={status} id={`group-${status}`} className="scroll-mt-6">
             <div className="mb-4 flex items-baseline gap-3">
               <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{title}</h2>
               <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-500 dark:bg-zinc-800">

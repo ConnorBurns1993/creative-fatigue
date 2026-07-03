@@ -5,6 +5,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* Site-wide red/green health-spectrum wash (same palette as the logo + hero),
    kept subtle so cards and text stay readable. Fixed so it doesn't scroll. */
 body {

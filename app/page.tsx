@@ -40,9 +40,9 @@ export default function Home() {
           </p>
 
           <div className="mt-5 flex flex-wrap gap-3">
-            <Stat n={count("fatigued")} label="fatigued" tone="red" />
-            <Stat n={count("healthy")} label="healthy" tone="emerald" />
-            <Stat n={count("too_new")} label="too new" tone="zinc" />
+            <Stat n={count("fatigued")} label="fatigued" tone="red" href="#group-fatigued" />
+            <Stat n={count("healthy")} label="healthy" tone="emerald" href="#group-healthy" />
+            <Stat n={count("too_new")} label="too new" tone="zinc" href="#group-too_new" />
             <Stat n={creatives.length} label="total creatives" tone="zinc" />
           </div>
 
@@ -68,16 +68,39 @@ export default function Home() {
   );
 }
 
-function Stat({ n, label, tone }: { n: number; label: string; tone: "red" | "emerald" | "zinc" }) {
+function Stat({
+  n,
+  label,
+  tone,
+  href,
+}: {
+  n: number;
+  label: string;
+  tone: "red" | "emerald" | "zinc";
+  href?: string;
+}) {
   const toneClass = {
     red: "text-red-600 dark:text-red-400",
     emerald: "text-emerald-600 dark:text-emerald-400",
     zinc: "text-zinc-700 dark:text-zinc-300",
   }[tone];
-  return (
-    <div className="flex items-baseline gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 dark:border-zinc-800 dark:bg-zinc-900">
+  const base =
+    "flex items-baseline gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 dark:border-zinc-800 dark:bg-zinc-900";
+  const inner = (
+    <>
       <span className={`text-xl font-bold tabular-nums ${toneClass}`}>{n}</span>
       <span className="text-xs text-zinc-500">{label}</span>
-    </div>
+    </>
   );
+  if (href) {
+    return (
+      <a
+        href={href}
+        className={`${base} cursor-pointer transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-700 dark:hover:bg-zinc-800`}
+      >
+        {inner}
+      </a>
+    );
+  }
+  return <div className={base}>{inner}</div>;
 }
