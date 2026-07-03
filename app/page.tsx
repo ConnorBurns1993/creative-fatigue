@@ -14,22 +14,26 @@ export default function Home() {
         <header className="mb-8">
           <h1 className="sr-only">Creative Fatigue — ad creative fatigue detection by EPC</h1>
 
-          <div className="mb-6 overflow-hidden rounded-2xl border border-zinc-800 bg-black">
-            <div
-              className="flex items-center justify-center px-6 py-8"
-              style={{
-                background:
-                  "radial-gradient(130% 120% at 50% 0%, rgba(244,63,94,0.18), rgba(16,185,129,0.14) 45%, rgba(0,0,0,0) 72%)",
-              }}
-            >
-              <Image
-                src={logo}
-                alt="Creative Fatigue — track fatigue, get insights, take action"
-                priority
-                sizes="(max-width: 640px) 88vw, 460px"
-                className="h-auto w-full max-w-md drop-shadow-[0_0_22px_rgba(16,185,129,0.28)]"
-              />
-            </div>
+          <div
+            className="mb-6 flex items-center justify-center px-6 py-16"
+            style={{
+              // Green glow (left) + red glow (right) over a dark vignette. Pixel radii
+              // sized to fade fully to transparent before every edge, so the hero
+              // bleeds into the page with no box and no border.
+              background: [
+                "radial-gradient(330px 190px at 34% 47%, rgba(16,185,129,0.13), transparent 72%)",
+                "radial-gradient(330px 190px at 66% 47%, rgba(244,63,94,0.13), transparent 72%)",
+                "radial-gradient(470px 175px at 50% 47%, rgba(4,5,8,0.96) 0%, rgba(4,5,8,0.6) 42%, transparent 100%)",
+              ].join(", "),
+            }}
+          >
+            <Image
+              src={logo}
+              alt="Creative Fatigue — track fatigue, get insights, take action"
+              priority
+              sizes="(max-width: 640px) 88vw, 460px"
+              className="h-auto w-full max-w-md drop-shadow-[0_0_26px_rgba(16,185,129,0.22)]"
+            />
           </div>
 
           <p className="max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
