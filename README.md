@@ -8,6 +8,8 @@ anything goes live.
 
 > Built for the It's Today Media build challenge.
 
+**▶ Live demo:** https://creative-fatigue.vercel.app
+
 ---
 
 ## 1. What does this tool do?
